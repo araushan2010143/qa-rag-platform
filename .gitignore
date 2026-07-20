@@ -1,26 +1,54 @@
-# Python
+# ── Python ────────────────────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
+*.pyo
 .venv/
 venv/
+env/
 *.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
 
-# Env
+# ── Environment & secrets ─────────────────────────────────────────────────────
 .env
+.env.local
+.env.production
 backend/.env
 
-# Database & uploads
+# ── Databases & uploads ───────────────────────────────────────────────────────
 *.db
+*.sqlite
+*.sqlite3
+dump.rdb
+uploads/
 backend/uploads/
 
-# Frontend
+# ── Frontend ──────────────────────────────────────────────────────────────────
 node_modules/
 frontend/.next/
 frontend/out/
+frontend/tsconfig.tsbuildinfo
+frontend/.env.local
 
-# macOS
+# ── Docker ────────────────────────────────────────────────────────────────────
+.docker/
+
+# ── macOS ─────────────────────────────────────────────────────────────────────
 .DS_Store
+.AppleDouble
 
-# IDE
+# ── IDE ───────────────────────────────────────────────────────────────────────
 .vscode/
 .idea/
+*.swp
+*.swo
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+logs/

@@ -1,0 +1,19 @@
+name: Keep Backend Alive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"  # every 10 min — Render free tier sleeps after 15 min
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping QA RAG Platform API (staging)
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 50 \
+            https://qa-rag-platform-api-staging.onrender.com/health || echo "000")
+          echo "Status: $STATUS"
+          if [ "$STATUS" != "200" ]; then
+            echo "Warning: returned $STATUS — service may be cold-starting"
+          fi

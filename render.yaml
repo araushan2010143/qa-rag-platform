@@ -1,7 +1,7 @@
 ## Render.com — Production Blueprint (v7.0.0)
 ##
 ## How to deploy:
-##   Render Dashboard → New → Blueprint → select repo → path: QA_RAG_PLATFORM/render.yaml
+##   Render Dashboard → New → Blueprint → select this repo → render.yaml (root)
 ##
 ## Set all  sync: false  vars in the Render dashboard Environment tab.
 ## Never commit .env or secrets to this file.
@@ -12,7 +12,6 @@ services:
   - type: web
     name: qa-rag-platform-api
     runtime: python
-    rootDir: QA_RAG_PLATFORM
     buildCommand: pip install -r backend/requirements.txt
     startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
     plan: free
@@ -119,7 +118,6 @@ services:
   - type: worker
     name: qa-rag-platform-celery
     runtime: python
-    rootDir: QA_RAG_PLATFORM
     buildCommand: pip install -r backend/requirements.txt
     startCommand: >
       celery -A backend.celery_app:celery_app worker
@@ -179,7 +177,7 @@ services:
   - type: web
     name: qa-rag-platform-frontend
     runtime: node
-    rootDir: QA_RAG_PLATFORM/frontend
+    rootDir: frontend
     buildCommand: npm ci && npm run build
     startCommand: npm start
     plan: free
