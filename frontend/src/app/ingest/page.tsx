@@ -26,9 +26,10 @@ interface UploadJob {
   progress?: number;
 }
 
-function StatusBadge({ status }: { status: Document["status"] | "uploading" | "pending" }) {
+function StatusBadge({ status }: { status: Document["status"] | "uploading" | "pending" | "done" }) {
   const map: Record<string, { label: string; color: string; bg: string }> = {
     ready:      { label: "Ready",      color: "#22c55e", bg: "rgba(34,197,94,0.1)"   },
+    done:       { label: "Uploaded",   color: "#22c55e", bg: "rgba(34,197,94,0.1)"   },
     processing: { label: "Processing", color: "#f59e0b", bg: "rgba(245,158,11,0.1)"  },
     uploading:  { label: "Uploading",  color: "#7c3aed", bg: "rgba(124,58,237,0.1)"  },
     pending:    { label: "Pending",    color: "#6b7280", bg: "rgba(107,114,128,0.1)" },
