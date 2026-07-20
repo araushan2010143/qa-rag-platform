@@ -2,12 +2,14 @@
 
 > Enterprise QA Intelligence Platform — multi-format RAG pipeline · 12 AI agents · Knowledge Graph · SAML SSO · Live connectors · Celery task queue · HashiCorp Vault
 
-[![Python](https://img.shields.io/badge/python-3.9%2B-3572a5)](./backend)
+[![Python](https://img.shields.io/badge/python-3.11.9-3572a5)](./backend)
 [![Next.js](https://img.shields.io/badge/next.js-15.3-black)](./frontend)
 [![FastAPI](https://img.shields.io/badge/fastapi-0.115-009688)](./backend)
 [![Tests](https://img.shields.io/badge/tests-280%2B%20passing-22c55e)]()
 [![Coverage](https://img.shields.io/badge/coverage-unit%20%2B%20integration-7c3aed)]()
 [![Version](https://img.shields.io/badge/version-7.0.0-7c3aed)]()
+
+**Live:** [qa-rag-platform.vercel.app](https://qa-rag-platform.vercel.app) · API: [qa-rag-platform-api-staging.onrender.com](https://qa-rag-platform-api-staging.onrender.com/health)
 
 ---
 
