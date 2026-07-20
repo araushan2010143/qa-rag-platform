@@ -159,22 +159,6 @@ export default function SearchPage() {
         </button>
       </div>
 
-      {/* Mode explainer pill */}
-      <div style={{
-        display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 16,
-        background: mode === "ask" ? "rgba(124,58,237,0.1)" : "var(--surface-2)",
-        border: `1px solid ${mode === "ask" ? "rgba(124,58,237,0.3)" : "var(--border)"}`,
-        borderRadius: 20, padding: "5px 12px", fontSize: 11, color: "var(--text-3)",
-      }}>
-        {mode === "search" ? (
-          <><Search size={11} /> Returns ranked chunks — best for finding specific test cases</>
-        ) : (
-          <><MessageSquare size={11} color="var(--accent-light)" />
-            <span style={{ color: "var(--accent-light)" }}>Returns an AI-synthesised answer with cited sources</span>
-          </>
-        )}
-      </div>
-
       {/* Filters Panel */}
       {showFilters && fv && (
         <div className="card" style={{ padding: "16px 18px", marginBottom: 16 }}>
